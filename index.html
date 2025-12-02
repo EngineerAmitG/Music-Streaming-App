@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./index.css">
+    <script src="./index.js" defer></script>
+</head>
+<body class="gradient-bg">
+    <div class="music-player">
+        <div class="player-header">
+            <h1 class="player-title">Engineer G [MelodyStream]</h1>
+            <button class="settings-btn" id="settings-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <div class="background-options" id="background-options">
+                <div class="bg-option" style="background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);" data-type="gradient"></div>
+                <div class="bg-option" style="background: linear-gradient(to right, #24243e, #302b63, #0f0c29);" data-type="particles"></div>
+                <div class="bg-option" style="background: linear-gradient(to right, #004e92, #000428);" data-type="night-sky"></div>
+                <div class="bg-option" style="background: linear-gradient(to right, #4A00E0, #8E2DE2);" data-type="geometric"></div>
+                <div class="bg-option" style="background: linear-gradient(to right, #fdbb2d, #b21f1f, #1a2a6c);" data-type="wave"></div>
+            </div>
+        </div>
+        
+        <div class="album-art">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Album Art" id="album-art">
+        </div>
+        
+        <div class="song-info">
+            <h2 class="song-title" id="song-title">Blinding Lights</h2>
+            <p class="song-artist" id="song-artist">The Weeknd</p>
+        </div>
+        
+        <div class="progress-container" id="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="time-info">
+            <span class="current-time" id="current-time">0:00</span>
+            <span class="duration" id="duration">3:20</span>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="shuffle-btn" title="Shuffle">
+                <i class="fas fa-random"></i>
+            </button>
+            <button class="control-btn" id="prev-btn">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="control-btn play-btn" id="play-btn">
+                <i class="fas fa-play" id="play-icon"></i>
+            </button>
+            <button class="control-btn" id="next-btn">
+                <i class="fas fa-step-forward"></i>
+            </button>
+            <button class="control-btn" id="repeat-btn" title="Repeat Mode">
+                <i class="fas fa-redo"></i>
+            </button>
+        </div>
+        
+        <div class="additional-controls">
+            <button class="additional-btn" id="sleep-timer-btn">
+                <i class="fas fa-clock"></i> Sleep Timer
+            </button>
+            <button class="additional-btn" id="playlist-btn">
+                <i class="fas fa-list"></i> Playlist
+            </button>
+            <button class="additional-btn" id="favorite-btn">
+                <i class="far fa-heart"></i> Favorite
+            </button>
+            <button class="additional-btn" id="share-btn">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+            <button class="additional-btn" id="speed-btn">
+                <i class="fas fa-tachometer-alt"></i> Speed
+            </button>
+        </div>
+    </div>
+
+    <!-- Sleep Timer Modal -->
+    <div class="modal" id="sleep-timer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Sleep Timer</h2>
+                <button class="close-btn" id="close-sleep-timer">&times;</button>
+            </div>
+            <p>Stop playback after:</p>
+            <div class="timer-options">
+                <div class="timer-option" data-minutes="5">5 minutes</div>
+                <div class="timer-option" data-minutes="15">15 minutes</div>
+                <div class="timer-option" data-minutes="30">30 minutes</div>
+                <div class="timer-option" data-minutes="45">45 minutes</div>
+                <div class="timer-option" data-minutes="60">60 minutes</div>
+                <div class="timer-option" data-minutes="0">End of song</div>
+            </div>
+            <div class="sleep-timer-display" id="sleep-timer-display"></div>
+            <button class="additional-btn" id="cancel-sleep-timer" style="margin-top: 15px; width: 100%;">Cancel Timer</button>
+        </div>
+    </div>
+
+    <!-- Playlist Modal -->
+    <div class="modal" id="playlist-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Playlist</h2>
+                <button class="close-btn" id="close-playlist">&times;</button>
+            </div>
+            <div id="playlist-container">
+                <!-- Playlist items will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Speed Control Modal -->
+    <div class="modal" id="speed-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Playback Speed</h2>
+                <button class="close-btn" id="close-speed">&times;</button>
+            </div>
+            <div class="speed-options">
+                <div class="speed-option" data-speed="0.5">0.5x</div>
+                <div class="speed-option" data-speed="0.75">0.75x</div>
+                <div class="speed-option active" data-speed="1">Normal</div>
+                <div class="speed-option" data-speed="1.25">1.25x</div>
+                <div class="speed-option" data-speed="1.5">1.5x</div>
+                <div class="speed-option" data-speed="2">2x</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+</body>
+</html>
